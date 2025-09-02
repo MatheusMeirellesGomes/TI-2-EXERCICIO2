@@ -22,7 +22,7 @@ public class Aplicacao {
         UsuarioDAO usuarioDAO = new UsuarioDAO();
 
         System.out.println("\n\n==== Inserir usuário === ");
-        Usuario usuario = new Usuario(11, "pablo", "pablo", 'M');
+        Usuario usuario = new Usuario(15, "pablo", "pablo", 'M');
         if (usuarioDAO.insert(usuario)) {
             System.out.println("Inserção com sucesso -> " + usuario.toString());
         }

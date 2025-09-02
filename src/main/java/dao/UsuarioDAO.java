@@ -15,7 +15,7 @@ public class UsuarioDAO extends DAO {
 
     // CREATE
     public boolean insert(Usuario usuario) {
-        String sql = "INSERT INTO teste (codigo, login, senha, sexo) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO usuario (codigo, login, senha, sexo) VALUES (?, ?, ?, ?)";
         try (PreparedStatement st = conexao.prepareStatement(sql)) {
             st.setInt(1, usuario.getCodigo());
             st.setString(2, usuario.getLogin());
@@ -31,7 +31,7 @@ public class UsuarioDAO extends DAO {
 
     // READ - Autenticação
     public boolean autenticar(String login, String senha) {
-        String sql = "SELECT * FROM teste WHERE login = ? AND senha = ?";
+        String sql = "SELECT * FROM usuario WHERE login = ? AND senha = ?";
         try (PreparedStatement st = conexao.prepareStatement(sql)) {
             st.setString(1, login);
             st.setString(2, senha);
@@ -46,7 +46,7 @@ public class UsuarioDAO extends DAO {
     // READ - Todos do sexo masculino
     public List<Usuario> getSexoMasculino() {
         List<Usuario> usuarios = new ArrayList<>();
-        String sql = "SELECT * FROM teste WHERE sexo = 'M'";
+        String sql = "SELECT * FROM usuario WHERE sexo = 'M'";
         try (Statement st = conexao.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
             while (rs.next()) {
@@ -66,7 +66,7 @@ public class UsuarioDAO extends DAO {
 
     // UPDATE
     public boolean update(Usuario usuario) {
-        String sql = "UPDATE teste SET login = ?, senha = ?, sexo = ? WHERE codigo = ?";
+        String sql = "UPDATE usuario SET login = ?, senha = ?, sexo = ? WHERE codigo = ?";
         try (PreparedStatement st = conexao.prepareStatement(sql)) {
             st.setString(1, usuario.getLogin());
             st.setString(2, usuario.getSenha());
@@ -82,7 +82,7 @@ public class UsuarioDAO extends DAO {
 
     // DELETE
     public boolean delete(int codigo) {
-        String sql = "DELETE FROM teste WHERE codigo = ?";
+        String sql = "DELETE FROM usuario WHERE codigo = ?";
         try (PreparedStatement st = conexao.prepareStatement(sql)) {
             st.setInt(1, codigo);
             st.executeUpdate();
@@ -96,7 +96,7 @@ public class UsuarioDAO extends DAO {
     // READ - Ordenados por código
     public List<Usuario> getOrderByCodigo() {
         List<Usuario> usuarios = new ArrayList<>();
-        String sql = "SELECT * FROM teste ORDER BY codigo";
+        String sql = "SELECT * FROM usuario ORDER BY codigo";
         try (Statement st = conexao.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
             while (rs.next()) {
@@ -117,7 +117,7 @@ public class UsuarioDAO extends DAO {
     // READ - Ordenados por login
     public List<Usuario> getOrderByLogin() {
         List<Usuario> usuarios = new ArrayList<>();
-        String sql = "SELECT * FROM teste ORDER BY login";
+        String sql = "SELECT * FROM usuario ORDER BY login";
         try (Statement st = conexao.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
             while (rs.next()) {

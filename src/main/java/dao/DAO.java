@@ -9,9 +9,9 @@ public class DAO {
 
     public boolean conectar() {
         try {
-            String url = "jdbc:postgresql://localhost:5432/postgres"; // ajuste se necessário
+            String url = "jdbc:postgresql://localhost:5432/teste"; // ajuste se necessário
             String usuario = "postgres"; // seu usuário do PG
-            String senha = "1234"; // sua senha do PG
+            String senha = "admin"; // sua senha do PG
             conexao = DriverManager.getConnection(url, usuario, senha);
             return true;
         } catch (SQLException e) {
