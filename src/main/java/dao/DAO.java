@@ -2,62 +2,47 @@ package dao;
 
 import java.sql.*;
 import java.security.*;
-import java.math.*;
+import java.nio.charset.StandardCharsets;
 
 public class DAO {
     protected Connection conexao;
 
-    public DAO() {
-        conexao = null;
-    }
-
     public boolean conectar() {
-        String driverName = "org.postgresql.Driver";
-        String serverName = "localhost";
-        String mydatabase = "postgres";
-        int porta = 5432;
-        String url = "jdbc:postgresql://" + serverName + ":" + porta + "/" + mydatabase;
-        String username = "postgres";
-        String password = "admin";
-        boolean status = false;
-
         try {
-            Class.forName(driverName);
-            conexao = DriverManager.getConnection(url, username, password);
-            // status deve ser true quando a conexão foi bem sucedida
-            status = (conexao != null);
-            if (status) {
-                System.out.println("Conexão efetuada com o postgres!");
-            }
-        } catch (ClassNotFoundException e) {
-            System.err.println("Conexão NÃO efetuada com o postgres -- Driver não encontrado -- " + e.getMessage());
+            String url = "jdbc:postgresql://localhost:5432/postgres"; // ajuste se necessário
+            String usuario = "postgres"; // seu usuário do PG
+            String senha = "1234"; // sua senha do PG
+            conexao = DriverManager.getConnection(url, usuario, senha);
+            return true;
         } catch (SQLException e) {
-            System.err.println("Conexão NÃO efetuada com o postgres -- " + e.getMessage());
+            e.printStackTrace();
+            return false;
         }
-
-        return status;
     }
 
     public boolean close() {
-        boolean status = false;
-
         try {
             if (conexao != null && !conexao.isClosed()) {
                 conexao.close();
-                status = true;
-            } else {
-                status = false;
             }
+            return true;
         } catch (SQLException e) {
-            System.err.println(e.getMessage());
+            return false;
         }
-        return status;
     }
 
-    public static String toMD5(String senha) throws Exception {
-        MessageDigest m = MessageDigest.getInstance("MD5");
-        m.update(senha.getBytes(), 0, senha.length());
-        // garante padding (32 chars hex) — evita perda de zeros à esquerda
-        return String.format("%032x", new BigInteger(1, m.digest()));
+    // Método utilitário para converter senha em MD5
+    public static String toMD5(String senha) {
+        try {
+            MessageDigest md = MessageDigest.getInstance("MD5");
+            byte[] hash = md.digest(senha.getBytes(StandardCharsets.UTF_8));
+            StringBuilder sb = new StringBuilder();
+            for (byte b : hash) {
+                sb.append(String.format("%02x", b));
+            }
+            return sb.toString();
+        } catch (NoSuchAlgorithmException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

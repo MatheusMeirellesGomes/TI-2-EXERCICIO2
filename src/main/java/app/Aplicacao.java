@@ -22,8 +22,8 @@ public class Aplicacao {
         UsuarioDAO usuarioDAO = new UsuarioDAO();
 
         System.out.println("\n\n==== Inserir usuário === ");
-        Usuario usuario = new Usuario(11, "pablo", "pablo",'M');
-        if(usuarioDAO.insert(usuario)) {
+        Usuario usuario = new Usuario(11, "pablo", "pablo", 'M');
+        if (usuarioDAO.insert(usuario)) {
             System.out.println("Inserção com sucesso -> " + usuario.toString());
         }
 
@@ -32,7 +32,7 @@ public class Aplicacao {
 
         System.out.println("\n\n==== Mostrar usuários do sexo masculino === ");
         List<Usuario> usuarios = usuarioDAO.getSexoMasculino();
-        for (Usuario u: usuarios) {
+        for (Usuario u : usuarios) {
             System.out.println(u.toString());
         }
 
@@ -48,7 +48,7 @@ public class Aplicacao {
 
         System.out.println("\n\n==== Mostrar usuários ordenados por código === ");
         usuarios = usuarioDAO.getOrderByCodigo();
-        for (Usuario u: usuarios) {
+        for (Usuario u : usuarios) {
             System.out.println(u.toString());
         }
 
@@ -57,8 +57,10 @@ public class Aplicacao {
 
         System.out.println("\n\n==== Mostrar usuários ordenados por login === ");
         usuarios = usuarioDAO.getOrderByLogin();
-        for (Usuario u: usuarios) {
+        for (Usuario u : usuarios) {
             System.out.println(u.toString());
         }
+
+        dao.close();
     }
 }
